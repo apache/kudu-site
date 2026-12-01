@@ -7,7 +7,7 @@
     <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
     <meta name="description" content="A new open source Apache Hadoop ecosystem project, Apache Kudu completes Hadoop's storage layer to enable fast analytics on fast data" />
     <meta name="author" content="Cloudera" />
-    <title>Apache Kudu - Apache Kudu 1.18.2 Release Notes</title>
+    <title>Apache Kudu - Apache Kudu 1.18.3 Release Notes</title>
     <!-- Bootstrap core CSS -->
     <link rel="stylesheet" href="/css/bootstrap.min.css"/>
 
@@ -115,13 +115,61 @@ limitations under the License.
   <div class="row">
     <div class="col-md-9">
 
-<h1>Apache Kudu 1.18.2 Release Notes</h1>
+<h1>Apache Kudu 1.18.3 Release Notes</h1>
       <div id="preamble">
 <div class="sectionbody">
-<div id="rn_1.18.2" class="paragraph">
-<p>Apache Kudu 1.18.2 is a maintenance release which fixes several bugs, security issues, and build
-issues seen in Kudu 1.18.1.</p>
+<div id="rn_1.18.3" class="paragraph">
+<p>Apache Kudu 1.18.3 is a maintenance release which fixes several bugs and security issues seen in
+Kudu 1.18.2.</p>
 </div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rn_1.18.3_upgrade_notes"><a class="link" href="#rn_1.18.3_upgrade_notes">Upgrade Notes</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Kudu&#8217;s embedded webserver now adds the <code>Referrer-Policy: no-referrer</code> HTTP header to its
+responses by default. The value of the header is controlled by the newly introduced
+<code>--webserver_referrer_policy</code> flag; set it to an empty string to omit the header
+(see <a href="https://issues.apache.org/jira/browse/KUDU-3824">KUDU-3824</a>).</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rn_1.18.3_fixed_issues"><a class="link" href="#rn_1.18.3_fixed_issues">Fixed Issues</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Fixed the link to the leader master on the <code>/table</code> page of the embedded webserver of
+non-leader Kudu masters when the table ID contains special characters.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="rn_1.18.3_improvements"><a class="link" href="#rn_1.18.3_improvements">Optimizations and improvements</a></h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Upgraded Bootstrap, used by Kudu&#8217;s embedded webserver, to 5.3.8 and bootstrap-table to 1.27.3
+to address CVE-2024-6485, CVE-2025-1647, CVE-2022-1726, and CVE-2021-23472.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<h1 id="rn_1.18.2" class="sect0"><a class="link" href="#rn_1.18.2">Apache Kudu 1.18.2 Release Notes</a></h1>
+<div class="openblock partintro">
+<div class="content">
+Apache Kudu 1.18.2 is a maintenance release which fixes several bugs, security issues, and build
+issues seen in Kudu 1.18.1.
 </div>
 </div>
 <div class="sect1">
@@ -966,9 +1014,16 @@ documentation.</p>
       <li>
 <span class="active-toc">Kudu Release Notes</span>
             <ul class="sectlevel1">
+<li><a href="#rn_1.18.3_upgrade_notes">Upgrade Notes</a></li>
+<li><a href="#rn_1.18.3_fixed_issues">Fixed Issues</a></li>
+<li><a href="#rn_1.18.3_improvements">Optimizations and improvements</a></li>
+<li><a href="#rn_1.18.2">Apache Kudu 1.18.2 Release Notes</a>
+<ul class="sectlevel1">
 <li><a href="#rn_1.18.2_upgrade_notes">Upgrade Notes</a></li>
 <li><a href="#rn_1.18.2_fixed_issues">Fixed Issues</a></li>
 <li><a href="#rn_1.18.2_improvements">Optimizations and improvements</a></li>
+</ul>
+</li>
 <li><a href="#rn_1.18.1">Apache Kudu 1.18.1 Release Notes</a>
 <ul class="sectlevel1">
 <li><a href="#rn_1.18.1_upgrade_notes">Upgrade Notes</a></li>
@@ -1084,7 +1139,7 @@ documentation.</p>
         <div class="row">
           <div class="col-md-9">
             <p class="small">
-            Copyright &copy; 2026 The Apache Software Foundation.  Last updated 2026-11-13 09:40:59 UTC 
+            Copyright &copy; 2026 The Apache Software Foundation.  Last updated 2026-12-01 14:40:13 UTC 
             </p>
             <p class="small">
             Apache Kudu, Kudu, Apache, the Apache feather logo, and the Apache Kudu
