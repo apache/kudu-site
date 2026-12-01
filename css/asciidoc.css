@@ -292,16 +292,40 @@ table.tableblock > .title,
 /***********************************************************
  * Admonition block
  */
+.admonitionblock {
+  --kudu-admonition-color: #1f99d5;
+  --kudu-admonition-bg: #f0f8fd;
+}
+.admonitionblock.tip {
+  --kudu-admonition-color: #2e7d32;
+  --kudu-admonition-bg: #f1f8f1;
+}
+.admonitionblock.warning {
+  --kudu-admonition-color: #c77c02;
+  --kudu-admonition-bg: #fdf7ec;
+}
+.admonitionblock.caution {
+  --kudu-admonition-color: #c62828;
+  --kudu-admonition-bg: #fdf1f1;
+}
+.admonitionblock.important {
+  --kudu-admonition-color: #c2410c;
+  --kudu-admonition-bg: #fdf3ee;
+}
 .admonitionblock > table {
   border: 0;
-  background: none;
+  border-left: 4px solid var(--kudu-admonition-color);
+  border-collapse: separate;
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: var(--kudu-admonition-bg);
   width: 100%;
-  margin-bottom: 10px;
+  margin: 1rem 0;
 }
 .admonitionblock > table td.icon {
-  width: 50px;
+  width: 3rem;
+  padding: 0.75rem 0 0.75rem 0.75rem;
   vertical-align: top;
-  height: 50px;
+  text-align: center;
 }
 .admonitionblock > table td.icon img {
   max-width: none;
@@ -310,9 +334,7 @@ table.tableblock > .title,
   text-transform: uppercase;
 }
 .admonitionblock > table td.content {
-  padding-left: 1em;
-  padding-right: 1em;
-  border-left: 5px solid #eeeeee;
+  padding: 0.75rem 1rem;
 }
 .admonitionblock > table td.content > :last-child > :last-child {
   margin-bottom: 0;
@@ -330,14 +352,11 @@ table.tableblock > .title,
   color: #333333;
 }
 .sidebarblock > .content {
-  min-height: 20px;
-  padding: 19px;
-  margin-bottom: 20px;
-  background-color: #f5f5f5;
-  border: 1px solid #e3e3e3;
-  border-radius: 4px;
-  -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
 }
 .sidebarblock > .content > .title {
   font-size: 18px;
@@ -399,27 +418,6 @@ table.tableblock > .title,
 }
 .listingblock pre + .colist {
   margin-top: -0.5em;
-}
-@media only screen and (min-width: 1200px) {
-  .listingblock pre {
-    font-size: 10.4px;
-  }
-}
-@media only screen and (min-width: 768px) {
-  .listingblock pre {
-    font-size: 11.7px;
-  }
-}
-@media only screen and (min-width: 992px) {
-  .listingblock pre {
-    font-size: 13px;
-  }
-}
-.listingblock pre.highlight {
-  padding: 3px;
-}
-.listingblock pre.highlight > code {
-  padding: 5px 10px;
 }
 .listingblock > .content {
   position: relative;
@@ -577,8 +575,8 @@ table.pyhltable .linenodiv {
  * Tables
  */
 table.tableblock {
-  border: 1px solid #dddddd;
-  margin-bottom: 10px;
+  border: 1px solid #e2e8f0;
+  margin-bottom: 1rem;
 }
 table.tableblock > thead > tr > th,
 table.tableblock > tbody > tr > th,
@@ -586,11 +584,12 @@ table.tableblock > tfoot > tr > th,
 table.tableblock > thead > tr > td,
 table.tableblock > tbody > tr > td,
 table.tableblock > tfoot > tr > td {
-  border: 1px solid #dddddd;
-  padding: 4px;
+  border: 1px solid #e2e8f0;
+  padding: 0.5rem 0.75rem;
 }
 table.tableblock > thead > tr > th,
 table.tableblock > thead > tr > td {
+  background-color: #f8fafc;
   border-bottom-width: 2px;
 }
 table.tableblock td .paragraph:last-child p > p:last-child,
@@ -1030,30 +1029,11 @@ div.unbreakable {
 span.icon > .fa {
   cursor: default;
 }
+/* The icons themselves are defined in icons.css. */
 .admonitionblock td.icon [class^="fa icon-"]:before {
-  font-size: 2.5em;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  font-size: 1.75em;
+  color: var(--kudu-admonition-color);
   cursor: default;
-}
-.admonitionblock td.icon .icon-note:before {
-  content: "\f05a";
-  color: #5bc0de;
-}
-.admonitionblock td.icon .icon-tip:before {
-  content: "\f0eb";
-  color: #337ab7;
-}
-.admonitionblock td.icon .icon-warning:before {
-  content: "\f071";
-  color: #f0ad4e;
-}
-.admonitionblock td.icon .icon-caution:before {
-  content: "\f06d";
-  color: #d9534f;
-}
-.admonitionblock td.icon .icon-important:before {
-  content: "\f06a";
-  color: #5cb85c;
 }
 .conum {
   display: inline-block;

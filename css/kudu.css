@@ -1,319 +1,739 @@
-body {
-  padding-top: 20px;
+/* ------------------------------------------
+   Theme
+   ------------------------------------- */
+:root {
+  --kudu-blue: #1f99d5;
+  --kudu-blue-dark: #0e76bc;
+  --kudu-blue-darker: #0b5f98;
+  --kudu-text: #1f2933;
+  --kudu-text-muted: #5b6770;
+  --kudu-heading: #111827;
+  --kudu-border: #e3e8ee;
+  --kudu-surface: #f5f7fa;
+
+  --bs-body-color: var(--kudu-text);
+  --bs-body-line-height: 1.65;
+  --bs-border-color: var(--kudu-border);
+  --bs-primary: var(--kudu-blue-dark);
+  --bs-primary-rgb: 14, 118, 188;
+  --bs-link-color: var(--kudu-blue-dark);
+  --bs-link-color-rgb: 14, 118, 188;
+  --bs-link-hover-color: var(--kudu-blue-darker);
+  --bs-link-hover-color-rgb: 11, 95, 152;
+  --bs-code-color: #24292f;
+  --bs-focus-ring-color: rgba(14, 118, 188, 0.25);
 }
 
-.footer {
-  padding-top: 40px;
-  padding-bottom: 40px;
-  margin-top: 40px;
-  border-top: 1px solid #eee;
+/* Keep the targets of in-page links clear of the sticky header. */
+html {
+  scroll-padding-top: 5.5rem;
 }
 
-h1, .h1, h2, .h2 { font-size:30px; }
+a {
+  text-decoration-color: rgba(14, 118, 188, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
 
-/* Override <code> to match <pre> instead of being red. */
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--kudu-heading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.375rem; }
+h4 { font-size: 1.125rem; }
+
+/* Bootstrap 5 dropped the top margin of headings that Bootstrap 3 had, which
+   the content of the site was written for. */
+h1, h2, h3 { margin-top: 1.5rem; }
+h4, h5, h6 { margin-top: 1rem; }
+
+h1:first-child, h2:first-child, h3:first-child,
+h4:first-child, h5:first-child, h6:first-child {
+  margin-top: 0;
+}
+
 code {
-    color: #333;
-    background-color: #f5f5f5;
+  color: var(--bs-code-color);
+  background-color: #eef1f5;
+  padding: 0.125em 0.375em;
+  border-radius: 0.25rem;
 }
 
-.row-fluid .col-lg-12 {
-    padding-bottom: 20px;
+a > code {
+  color: inherit;
 }
 
-footer {
-    clear: both;
+pre {
+  background-color: #f6f8fa;
+  border: 1px solid var(--kudu-border);
+  border-radius: 0.5rem;
+  padding: 0.875rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
 }
 
-/* Main marketing message and sign up button */
-.kudu-site .jumbotron {
-  text-align: center;
+pre code {
   background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+
+blockquote {
+  border-left: 4px solid var(--kudu-border);
+  padding: 0.25rem 0 0.25rem 1rem;
+  color: var(--kudu-text-muted);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--kudu-blue-dark);
+  --bs-btn-border-color: var(--kudu-blue-dark);
+  --bs-btn-hover-bg: var(--kudu-blue-darker);
+  --bs-btn-hover-border-color: var(--kudu-blue-darker);
+  --bs-btn-active-bg: var(--kudu-blue-darker);
+  --bs-btn-active-border-color: var(--kudu-blue-darker);
+  --bs-btn-focus-shadow-rgb: 14, 118, 188;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--kudu-blue-dark);
+  --bs-btn-border-color: var(--kudu-blue-dark);
+  --bs-btn-hover-bg: var(--kudu-blue-dark);
+  --bs-btn-hover-border-color: var(--kudu-blue-dark);
+  --bs-btn-active-bg: var(--kudu-blue-darker);
+  --bs-btn-active-border-color: var(--kudu-blue-darker);
+  --bs-btn-focus-shadow-rgb: 14, 118, 188;
+}
+
+.kudu-skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 1rem;
+  z-index: 1100;
+  padding: 0.5rem 1rem;
+  background-color: #fff;
+  border-radius: 0.375rem;
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.15);
+}
+
+.anchorjs-link {
+  color: var(--kudu-blue);
+  text-decoration: none;
+}
+
+/* ------------------------------------------
+   Header and navigation
+   ------------------------------------- */
+.kudu-header {
+  background-color: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: saturate(180%) blur(8px);
+  backdrop-filter: saturate(180%) blur(8px);
+  border-bottom: 1px solid var(--kudu-border);
+}
+
+.kudu-header .navbar {
+  --bs-navbar-padding-y: 0.5rem;
+  --bs-navbar-color: #33414d;
+  --bs-navbar-hover-color: var(--kudu-blue-dark);
+  --bs-navbar-active-color: var(--kudu-blue-dark);
+  min-height: 4rem;
+}
+
+.kudu-header .navbar-brand img {
+  height: 44px;
+  width: auto;
+}
+
+.kudu-header .nav-link {
+  font-weight: 500;
+}
+
+@media (min-width: 992px) {
+  .kudu-header .navbar-nav .nav-link {
+    position: relative;
+    padding-left: 0.875rem;
+    padding-right: 0.875rem;
+  }
+
+  /* Mark the current section with a bar under its link. This uses ::before
+     since the dropdown toggle draws its caret with ::after. */
+  .kudu-header .navbar-nav .nav-link.active::before {
+    content: "";
+    position: absolute;
+    left: 0.875rem;
+    right: 0.875rem;
+    bottom: -0.5rem;
+    height: 2px;
+    border-radius: 1px;
+    background-color: var(--kudu-blue);
+  }
+}
+
+.kudu-community-menu {
+  --bs-dropdown-padding-y: 0.75rem;
+  --bs-dropdown-link-hover-bg: #eef6fc;
+  --bs-dropdown-link-hover-color: var(--kudu-blue-dark);
+  --bs-dropdown-link-active-bg: var(--kudu-blue-dark);
+  --bs-dropdown-header-color: var(--kudu-text-muted);
+  border-color: var(--kudu-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 12px 32px rgba(16, 24, 40, 0.12);
+}
+
+.kudu-community-menu ul {
+  margin: 0;
+}
+
+.kudu-community-menu .dropdown-header {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 992px) {
+  .kudu-community-menu.show {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .kudu-community-menu ul {
+    min-width: 15rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .kudu-community-menu {
+    border: 0;
+    box-shadow: none;
+  }
+
+  .kudu-community-menu ul + ul {
+    margin-top: 0.5rem;
+  }
+}
+
+/* The GitHub link and the Download button at the end of the navigation. */
+.kudu-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (min-width: 992px) {
+  .kudu-nav-actions {
+    margin-left: 0.75rem;
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--kudu-border);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .kudu-nav-actions {
+    padding: 0.75rem 0 1rem;
+    border-top: 1px solid var(--kudu-border);
+  }
+}
+
+a.kudu-github {
+  color: #33414d;
+  font-size: 1.5rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+a.kudu-github::before {
+  margin-right: 0;
+  vertical-align: middle;
+}
+
+a.kudu-github:hover {
+  color: var(--kudu-blue-dark);
+}
+
+/* ------------------------------------------
+   Page body and footer
+   ------------------------------------- */
+.kudu-main {
+  padding-bottom: 3rem;
+}
+
+.kudu-main.container {
+  padding-top: 2rem;
+}
+
+/* The docs generated by Asciidoctor wrap their content in a container of
+   their own. */
+.kudu-main.container .container {
+  max-width: none;
   padding-left: 0;
   padding-right: 0;
 }
 
-.kudu-site .jumbotron .logo {
-  margin-bottom:10px;
+.kudu-footer {
+  padding: 2.5rem 0;
+  background-color: var(--kudu-surface);
+  border-top: 1px solid var(--kudu-border);
+  color: var(--kudu-text-muted);
 }
 
-.kudu-site .jumbotron .btn {
-  padding: 14px 24px;
-  font-size: 21px;
+.kudu-footer a {
+  color: inherit;
+  text-decoration: none;
 }
 
-.btn-info {
-    background-color: #1f99d5;
-    border-color: #0e76bc;
+.kudu-footer a:hover {
+  color: var(--kudu-blue-dark);
 }
 
-.btn-info :hover {
-    background-color: #25aae1;
+.kudu-asf-links {
+  margin-bottom: 0.75rem;
+  font-size: 0.9375rem;
 }
 
-#toc.affix {
-  top: 20px;
-  margin-top: 0;
-  width: 262.5px;
+.kudu-asf-links .list-inline-item:not(:last-child) {
+  margin-right: 1rem;
 }
 
-@media (max-width: 991px) {
-  .affix {
-    position: inherit;
-  }
+.kudu-footer img {
+  max-width: 100%;
+  height: auto;
 }
 
-#toc {
-    margin-top: 30px;
-    padding: 10px;
-    border: 1px solid #dddddd;
+/* ------------------------------------------
+   Home page
+   ------------------------------------- */
+.kudu-hero {
+  padding: 3.5rem 0 3rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  background: linear-gradient(180deg, #e8f4fc 0%, #ffffff 100%);
 }
 
-#toc ul {
-    padding-left: 3px;
+.kudu-hero .logo {
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 1.5rem;
 }
 
+.kudu-hero .lead {
+  max-width: 42rem;
+  margin: 0 auto 2rem;
+  font-size: 1.375rem;
+  color: #33414d;
+}
+
+.kudu-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.kudu-hero-actions .btn {
+  min-width: 10rem;
+}
+
+.kudu-features .card {
+  height: 100%;
+  padding: 1.75rem;
+  border-color: var(--kudu-border);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.kudu-features .card:hover {
+  box-shadow: 0 10px 28px rgba(16, 24, 40, 0.08);
+  transform: translateY(-2px);
+}
+
+.kudu-features h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.kudu-features .kudu-learn-more {
+  margin-top: auto;
+  margin-bottom: 0;
+  font-weight: 600;
+}
+
+.kudu-features .kudu-learn-more a {
+  text-decoration: none;
+}
+
+/* ------------------------------------------
+   Site pages
+   ------------------------------------- */
 .row.header {
-    border-bottom: 1px solid #25aae1;
-    margin-bottom: 30px
+  margin-bottom: 2rem;
+}
+
+/* On the title rather than the row, so the border lines up with the content. */
+.row.header h2 {
+  font-size: 2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--kudu-border);
+}
+
+.row.header h2 a {
+  color: inherit;
+  text-decoration: none;
 }
 
 .row.overview {
-    margin-bottom: 30px;
-    padding: 10px 0;
-    border-bottom: 1px solid #ccccff;
-    font-size: 120%;
+  margin-bottom: 2rem;
+  padding: 1rem 0 2rem;
+  border-bottom: 1px solid var(--kudu-border);
+  font-size: 1.0625rem;
 }
 
 .row.overview.noborder {
-    border-bottom: none;
+  border-bottom: none;
 }
 
 .row.overview h3 {
-    margin-top: 0;
+  margin-top: 0;
 }
 
 .row.overview img {
-    display: block;
-    margin: auto;
+  display: block;
+  margin: auto;
 }
 
 .contributing h3 {
-    padding-top: 20px;
-    border-top: 1px solid #bdf;
-    margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--kudu-border);
+  margin-top: 20px;
 }
 
 .contributing h3:first-of-type {
-    padding-top: 15px;
-    border-top: none;
-    margin-top: 0;
-}
-
-.kudu-site .navbar {
-    background-color: #fff;
-    border: none;
-    margin: 0;
-}
-
-.kudu-site .navbar .nav a {
-    font-size: 110%;
-    background-color: transparent;
-}
-
-.kudu-site .navbar .nav a:hover,
-.kudu-site .navbar .nav > :hover > a {
-    color: #fdfdfd;
-    background-color: #1f99d5;
-}
-
-/* Don't display dropdown menu on small screens w/ hamburger menu */
-@media (max-width:767px) {
-  .kudu-site .navbar .nav .dropdown .caret {
-    display: none;
-  }
-  .kudu-site .navbar .nav .dropdown-menu {
-    display: none !important;
-  }
-}
-
-/* Also don't display dropdown menu on smallish screens with touch capability (e.g. iPad) */
-@media (max-width:1024px) {
-  html.touch .kudu-site .navbar .nav .dropdown .caret {
-    display: none;
-  }
-  html.touch .kudu-site .navbar .nav .dropdown-menu {
-    display: none !important;
-  }
-}
-
-.kudu-site .navbar .nav .active:not(.dropdown) > a {
-    color: #555;
-    font-weight: bold;
-    background-color: transparent;
-}
-
-.kudu-site .navbar .nav .active:not(.dropdown) > a:hover {
-    cursor: default;
-    color: #555;
-}
-
-.kudu-site .navbar .nav .active.dropdown > a {
-  font-weight: bold;
-}
-
-/* Show the dropdown menu on hover. */
-.kudu-site .navbar .nav .dropdown:hover .dropdown-menu {
-  display: block;
-}
-
-.kudu-site .icon {
-  background-repeat: no-repeat;
-  /* assumes 16px width icon */
-  background-position: 0 center;
-  padding-left:21px;
-}
-
-.kudu-site .navbar .nav .dropdown .icon {
-  /* assumes 16px width icon */
-  background-position: 20px center;
-  padding-left:43px;
-}
-
-.kudu-site .icon.github { background-image:url(/img/github_mark_16px.png); }
-.kudu-site .navbar .nav .dropdown .icon.github:hover { background-image:url(/img//github_mark_light_16px.png); }
-
-.kudu-site .icon.slack { background-image:url(/img/slack_mark_16px.png); }
-.kudu-site .navbar .nav .dropdown .icon.slack:hover { background-image:url(/img//slack_mark_white_16px.png); }
-
-.kudu-site .icon.twitter { background-image:url(/img/twitter_mark_16px.png); }
-.kudu-site .navbar .nav .dropdown .icon.twitter:hover { background-image:url(/img/twitter_mark_white_16px.png); }
-
-.kudu-site .icon.jira { background-image:url(/img/jira_mark_16px.png); }
-.kudu-site .navbar .nav .dropdown .icon.jira:hover { background-image:url(/img/jira_mark_white_16px.png); }
-
-.kudu-site .icon.gerrit { background-image:url(/img/gerrit_mark_16px.png); }
-
-/* From http://www.softicons.com/toolbar-icons/sizicons-icons-by-randomjabber/envelope-icon */
-.kudu-site .navbar .nav .dropdown .icon.email { background-image:url(/img/envelope_12px.png); background-position-x:21px; }
-
-.kudu-site .navbar:after {
-  display: block;
-  clear: both;
+  padding-top: 15px;
+  border-top: none;
+  margin-top: 0;
 }
 
 .faq ol {
-    margin: 20px 0;
+  margin: 20px 0;
 }
 
 .faq h3 {
-    color: #333;
-    font-size: 18px;
-    font-weight: bold;
-    padding: 20px 0 0 0;
-    margin: 20px 0 0 0;
+  font-size: 1.25rem;
+  padding: 20px 0 0 0;
+  margin: 20px 0 0 0;
 }
 
 .faq h4 {
-    color: #333;
-    font-size: 14px;
-    font-weight: bold;
-    padding: 20px 0 0 0;
-    border-top: 1px solid #dddddd;
-    margin: 20px 0 0 0;
+  font-size: 1.0625rem;
+  padding: 20px 0 0 0;
+  border-top: 1px solid var(--kudu-border);
+  margin: 20px 0 0 0;
 }
 
 .faq p {
-    margin-top: 10px;
+  margin-top: 10px;
 }
 
 /* We style the ol like a ul because we are working within the bounds of what
    is possible within markdown, and there are other uls on the page that we
    don't want to affect. */
 .community ol {
-    list-style-type: disc;
+  list-style-type: disc;
 }
 .community ol li {
-    padding: 0 0 10px 0;
-    margin: 0;
+  padding: 0 0 10px 0;
+  margin: 0;
 }
 .community ol li:last-child {
-    padding-bottom: 0;
+  padding-bottom: 0;
 }
 
-.committers table { width:100%; border:1px solid #bbb; border-collapse:collapse; }
-.committers td, .committers th { padding:.3em; border:1px solid #bbb; }
-.committers tbody tr:nth-child(odd) { background-color:#f6f6f6; }
+.committers table { width: 100%; margin-bottom: 1.5rem; border: 1px solid var(--kudu-border); }
+.committers td, .committers th { padding: 0.5rem 0.75rem; border: 1px solid var(--kudu-border); }
+.committers thead th { background-color: var(--kudu-surface); }
+.committers tbody tr:nth-child(even) { background-color: #fafbfc; }
 
-@media (min-width: 1200px) { .container-fluid {
-  width: 1170px
-} }
+/* ------------------------------------------
+   Documentation
+   ------------------------------------- */
+.sect1 > h2 {
+  margin-top: 2.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--kudu-border);
+}
 
-@media (min-width: 768px) and (max-width:820px) {
-  /* The navigation layout breaks in this page width range, hide the FAQ link
-     until we can get a replacement for the navigation bar. */
-  nav.navbar ul.navbar-nav li:last-child {
-    display: none;
+.sect2 > h3 {
+  margin-top: 2rem;
+}
+
+/* Asciidoctor makes the section titles links to themselves. */
+h2 > a.link,
+h3 > a.link,
+h4 > a.link,
+h5 > a.link,
+h6 > a.link {
+  color: inherit;
+}
+
+h2 > a.link:hover,
+h3 > a.link:hover,
+h4 > a.link:hover,
+h5 > a.link:hover,
+h6 > a.link:hover {
+  color: var(--kudu-blue-dark);
+}
+
+.sect3 > h4 {
+  margin-top: 1.5rem;
+}
+
+/* The docs mark the table of contents with Bootstrap 3's 'affix' plugin,
+   which Bootstrap 5 doesn't have. Make it sticky instead. */
+#toc {
+  position: sticky;
+  top: 5.5rem;
+  max-height: calc(100vh - 7rem);
+  overflow-y: auto;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 1px solid var(--kudu-border);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 767.98px) {
+  #toc {
+    position: static;
+    max-height: none;
+    margin-top: 2rem;
   }
 }
-@media (min-width: 768px) and (max-width:870px) {
-  .navbar-right { padding-left:0; padding-right:0; }
-  .kudu-site .navbar .navbar-nav a {
-      /* The padding looks better at 15px but doesn't fit on the page due to so many links. */
-      padding: 13px;
-  }
+
+#toc ul {
+  padding-left: 0;
+}
+
+#toc ul ul {
+  padding-left: 0.875rem;
+}
+
+#toc li {
+  margin: 0.3rem 0;
+}
+
+#toc a {
+  color: var(--kudu-text-muted);
+  text-decoration: none;
+}
+
+#toc a:hover {
+  color: var(--kudu-blue-dark);
+}
+
+#toc .active-toc {
+  color: var(--kudu-heading);
+  font-weight: 600;
+}
+
+/* ------------------------------------------
+   Downloads and release archive
+   ------------------------------------- */
+.kudu-downloads {
+  max-width: 60rem;
+}
+
+.badge.kudu-badge-latest {
+  background-color: var(--kudu-blue-dark);
+  color: #fff;
+  text-decoration: none;
+}
+
+.badge.kudu-badge-maintenance {
+  background-color: #e8eef4;
+  color: #33414d;
+}
+
+.badge.kudu-badge-beta {
+  background-color: #fdf3e1;
+  color: #7a4a00;
+}
+
+.kudu-release {
+  margin: 1.5rem 0;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--kudu-border);
+  border-radius: 0.75rem;
+}
+
+.kudu-release-latest {
+  border-color: rgba(14, 118, 188, 0.4);
+  background-color: #f5fafe;
+}
+
+.kudu-release-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.kudu-release-title h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.kudu-release-date {
+  margin: 0.25rem 0 1.25rem;
+  color: var(--kudu-text-muted);
+}
+
+.kudu-release-files {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.kudu-release-files ul {
+  margin: 0;
+}
+
+.kudu-release-links {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--kudu-border);
+  font-size: 0.9375rem;
+}
+
+.kudu-release .list-inline-item:not(:last-child),
+.kudu-release-table .list-inline-item:not(:last-child) {
+  margin-right: 1rem;
+}
+
+.kudu-release-table {
+  font-size: 0.9375rem;
+}
+
+.kudu-release-table th {
+  background-color: var(--kudu-surface);
+}
+
+.kudu-release-table a {
+  text-decoration: none;
+}
+
+.kudu-release-table a:hover {
+  text-decoration: underline;
+}
+
+.kudu-release-name {
+  margin-right: 0.25rem;
+  font-weight: 600;
+}
+
+.kudu-release-note {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--kudu-text-muted);
 }
 
 /* ------------------------------------------
    BLOG
    ------------------------------------- */
+article {
+  margin-bottom: 2.5rem;
+}
+
 article header p.meta {
-  font-style: italic;
-  color: #666;
-  margin-bottom: 5px;
+  color: var(--kudu-text-muted);
+  margin-bottom: 0.75rem;
 }
 
 article header a {
-  color: #000;
+  color: inherit;
+  text-decoration: none;
+}
+
+article header a:hover {
+  color: var(--kudu-blue-dark);
 }
 
 article header {
-  border-bottom: 1px solid #ddd;
-  margin-bottom: 20px;
+  border-bottom: 1px solid var(--kudu-border);
+  margin-bottom: 1.25rem;
+}
+
+article .entry-title {
+  font-size: 2rem;
 }
 
 article .entry-content {
-  font-size: 125%;
+  font-size: 1.0625rem;
 }
 
 article .entry-content p {
-  margin-bottom: 1.5em;
+  margin-bottom: 1.25em;
+}
+
+article .entry-content img {
+  max-width: 100%;
+  height: auto;
 }
 
 article .read-full {
   text-align: right;
 }
 
+.kudu-pager {
+  display: flex;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--kudu-border);
+}
+
 .recent-posts {
-  background: #f6f6f6;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--kudu-surface);
+  border-radius: 0.75rem;
 }
 
 .recent-posts h3 {
-  font-weight: bold;
-  font-size: 140%;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--kudu-text-muted);
 }
 
 .recent-posts ul {
   list-style: none;
-  padding: 0.5em 0;
-  margin: 0;
-  border-bottom: 1px solid #eee;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.recent-posts li {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--kudu-border);
+  font-size: 0.9375rem;
+}
+
+.recent-posts a {
+  text-decoration: none;
 }
 
 /* ------------------------------------------
    Syntax highlighting for Jekyll
    ------------------------------------- */
-.highlight  { background: #ffffff; }
+div.highlight { background: transparent; }
 .highlight .c { color: #999988; font-style: italic } /* Comment */
 .highlight .err { color: #a61717; background-color: #e3d2d2 } /* Error */
 .highlight .k { font-weight: bold } /* Keyword */

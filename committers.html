@@ -2,102 +2,109 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <meta name="description" content="A new open source Apache Hadoop ecosystem project, Apache Kudu completes Hadoop's storage layer to enable fast analytics on fast data" />
-    <meta name="author" content="Cloudera" />
-    <title>Apache Kudu - Committers and PMC Members</title>
-    <!-- Bootstrap core CSS -->
-    <link rel="stylesheet" href="/css/bootstrap.min.css"/>
-
-    <!-- Custom styles for this template -->
-    <link href="/css/kudu.css" rel="stylesheet"/>
-    <link href="/css/asciidoc.css" rel="stylesheet"/>
-    <link rel="shortcut icon" href="/img/logo-favicon.ico" />
-    <link rel="stylesheet" href="/css/font-awesome.min.css" />
-
     
+    <meta name="description" content="Apache Kudu is an open source distributed data storage engine that makes fast analytics on fast and changing data easy." />
+    <title>Apache Kudu - Committers and PMC Members</title>
+    <meta property="og:site_name" content="Apache Kudu" />
+    <meta property="og:title" content="Committers and PMC Members" />
+    <meta property="og:description" content="Apache Kudu is an open source distributed data storage engine that makes fast analytics on fast and changing data easy." />
+    <meta property="og:image" content="https://kudu.apache.org/img/apachekudu_logo_0716_690px.png" />
+    <meta property="og:url" content="https://kudu.apache.org/committers.html" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#1f99d5" />
 
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/asciidoc.css" />
+    <link rel="stylesheet" href="/css/icons.css" />
+    <!-- The site styles come last so they can override the ones above. -->
+    <link rel="stylesheet" href="/css/kudu.css" />
+    <link rel="icon" href="/img/logo-favicon.ico" />
+
+    <link rel="alternate" type="application/atom+xml"
+      title="Apache Kudu blog" href="/feed.xml" />
   </head>
   <body>
-    <div class="kudu-site container-fluid">
-      <!-- Static navbar -->
-        <nav class="navbar navbar-default">
-          <div class="container-fluid">
-            <div class="navbar-header">
-              <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-              </button>
-              
-              <a class="logo" href="/"><img
-                src="/img/apachekudu_logo_0716_80px.png"
-                srcset="/img/apachekudu_logo_0716_80px.png 1x, /img/apachekudu_logo_0716_160px.png 2x"
-                alt="Apache Kudu"/></a>
-              
-            </div>
-            <div id="navbar" class="collapse navbar-collapse">
-              <ul class="nav navbar-nav navbar-right">
-                <li >
-                  <a href="/">Home</a>
-                </li>
-                <li >
-                  <a href="/overview.html">Overview</a>
-                </li>
-                <li >
-                  <a href="/docs/">Documentation</a>
-                </li>
-                <li >
-                  <a href="/releases/">Releases</a>
-                </li>
-                <li >
-                  <a href="/blog/">Blog</a>
-                </li>
-                <!-- NOTE: this dropdown menu does not appear on Mobile, so don't add anything here
-                     that doesn't also appear elsewhere on the site. -->
-                <li class="dropdown active">
-                  <a href="/community.html" role="button" aria-haspopup="true" aria-expanded="false">Community <span class="caret"></span></a>
-                  <ul class="dropdown-menu">
-                    <li class="dropdown-header">GET IN TOUCH</li>
-                    <li><a class="icon email" href="/community.html">Mailing Lists</a></li>
-                    <li><a class="icon slack" href="https://join.slack.com/t/getkudu/shared_invite/zt-244b4zvki-hB1q9IbAk6CqHNMZHvUALA">Slack Channel</a></li>
-                    <li role="separator" class="divider"></li>
-                    <li><a href="/community.html#meetups-user-groups-and-conference-presentations">Events and Meetups</a></li>
-                    <li><a href="/committers.html">Project Committers</a></li>
-                    <li><a href="/ecosystem.html">Ecosystem</a></li>
-                    <!--<li><a href="/roadmap.html">Roadmap</a></li>-->
-                    <li><a href="/community.html#contributions">How to Contribute</a></li>
-                    <li role="separator" class="divider"></li>
-                    <li class="dropdown-header">DEVELOPER RESOURCES</li>
-                    <li><a class="icon github" href="https://github.com/apache/incubator-kudu">GitHub</a></li>
-                    <li><a class="icon gerrit" href="http://gerrit.cloudera.org:8080/#/q/status:open+project:kudu">Gerrit Code Review</a></li>
-                    <li><a class="icon jira" href="https://issues.apache.org/jira/browse/KUDU">JIRA Issue Tracker</a></li>
-                    <li role="separator" class="divider"></li>
-                    <li class="dropdown-header">SOCIAL MEDIA</li>
-                    <li><a class="icon twitter" href="https://twitter.com/ApacheKudu">Twitter</a></li>
-                    <li><a href="https://www.reddit.com/r/kudu/">Reddit</a></li>
-                    <li role="separator" class="divider"></li>
-                    <li class="dropdown-header">APACHE SOFTWARE FOUNDATION</li>
-                    <li><a href="https://www.apache.org/security/" target="_blank">Security</a></li>
-                    <li><a href="https://www.apache.org/foundation/sponsorship.html" target="_blank">Sponsorship</a></li>
-                    <li><a href="https://www.apache.org/foundation/thanks.html" target="_blank">Thanks</a></li>
-                    <li><a href="https://www.apache.org/licenses/" target="_blank">License</a></li>
+    <a class="visually-hidden-focusable kudu-skip-link" href="#main-content">Skip to main content</a>
+    <header class="kudu-header sticky-top">
+      <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+        <div class="container">
+          
+          <a class="navbar-brand" href="/"><img
+            src="/img/apachekudu_logo_0716_80px.png"
+            srcset="/img/apachekudu_logo_0716_80px.png 1x, /img/apachekudu_logo_0716_160px.png 2x"
+            alt="Apache Kudu"/></a>
+          
+          <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div id="navbar" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a class="nav-link"
+                   href="/">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link"
+                   href="/overview.html">Overview</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link"
+                   href="/docs/">Documentation</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link"
+                   href="/blog/">Blog</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle active"
+                   href="/community.html" role="button"
+                   data-bs-toggle="dropdown" aria-expanded="false">Community</a>
+                <div class="dropdown-menu dropdown-menu-end kudu-community-menu">
+                  <ul class="list-unstyled">
+                    <li><h6 class="dropdown-header">Get in touch</h6></li>
+                    <li><a class="dropdown-item icon email" href="/community.html">Mailing Lists</a></li>
+                    <li><a class="dropdown-item icon slack" href="https://join.slack.com/t/getkudu/shared_invite/zt-244b4zvki-hB1q9IbAk6CqHNMZHvUALA">Slack Channel</a></li>
+                    <li><hr class="dropdown-divider" /></li>
+                    <li><a class="dropdown-item" href="/community.html#meetups-user-groups-and-conference-presentations">Events and Meetups</a></li>
+                    <li><a class="dropdown-item" href="/committers.html">Project Committers</a></li>
+                    <li><a class="dropdown-item" href="/ecosystem.html">Ecosystem</a></li>
+                    <!--<li><a class="dropdown-item" href="/roadmap.html">Roadmap</a></li>-->
+                    <li><a class="dropdown-item" href="/community.html#contributions">How to Contribute</a></li>
                   </ul>
-                </li>
-                <li >
-                  <a href="/faq.html">FAQ</a>
-                </li>
-              </ul><!-- /.nav -->
-            </div><!-- /#navbar -->
-          </div><!-- /.container-fluid -->
-        </nav>
+                  <ul class="list-unstyled">
+                    <li><h6 class="dropdown-header">Developer resources</h6></li>
+                    <li><a class="dropdown-item icon github" href="https://github.com/apache/kudu">GitHub</a></li>
+                    <li><a class="dropdown-item icon gerrit" href="https://gerrit.cloudera.org/#/q/status:open+project:kudu">Gerrit Code Review</a></li>
+                    <li><a class="dropdown-item icon jira" href="https://issues.apache.org/jira/browse/KUDU">JIRA Issue Tracker</a></li>
+                    <li><hr class="dropdown-divider" /></li>
+                    <li><h6 class="dropdown-header">Social media</h6></li>
+                    <li><a class="dropdown-item icon twitter" href="https://x.com/ApacheKudu">X (Twitter)</a></li>
+                    <li><a class="dropdown-item icon reddit" href="https://www.reddit.com/r/kudu/">Reddit</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link"
+                   href="/faq.html">FAQ</a>
+              </li>
+            </ul>
+            <div class="kudu-nav-actions">
+              <a class="kudu-github icon github" href="https://github.com/apache/kudu"
+                 title="Apache Kudu on GitHub"><span class="visually-hidden">Apache Kudu on GitHub</span></a>
+              <a class="btn btn-primary icon download"
+                 href="/downloads.html">Download</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="main-content" class="kudu-main container">
 
 
-<div class="row-fluid">
-  <div class="col-lg-12 committers">
+<div class="row">
+  <div class="col-12 committers">
 
 <h1 id="apache-kudu-committers-and-pmc-members">Apache Kudu Committers and PMC Members</h1>
 
@@ -130,6 +137,11 @@
     <tr>
       <td>alexey</td>
       <td>Alexey Serbin</td>
+      <td>PMC</td>
+    </tr>
+    <tr>
+      <td>ashwani</td>
+      <td>Ashwani Raina</td>
       <td>PMC</td>
     </tr>
     <tr>
@@ -213,6 +225,11 @@
       <td>PMC</td>
     </tr>
     <tr>
+      <td>mgreber</td>
+      <td>Marton Greber</td>
+      <td>PMC</td>
+    </tr>
+    <tr>
       <td>misty</td>
       <td>Misty Linville</td>
       <td>PMC</td>
@@ -263,8 +280,18 @@
       <td>PMC</td>
     </tr>
     <tr>
+      <td>zchovan</td>
+      <td>Zoltan Chovan</td>
+      <td>PMC</td>
+    </tr>
+    <tr>
       <td>zhangyifan</td>
       <td>Yifan Zhang</td>
+      <td>PMC</td>
+    </tr>
+    <tr>
+      <td>zmartonka</td>
+      <td>Zoltan Martonka</td>
       <td>PMC</td>
     </tr>
   </tbody>
@@ -315,39 +342,41 @@ Contributors</a> page.</p>
   </div>
 </div>
 
-      <footer class="footer">
-        <div class="row">
-          <div class="col-md-9">
+    </main>
+    <footer class="kudu-footer">
+      <div class="container">
+        <div class="row gy-4 align-items-center">
+          <div class="col-lg-9">
+            <nav aria-label="Apache Software Foundation">
+              <ul class="list-inline kudu-asf-links">
+                <li class="list-inline-item"><a href="https://www.apache.org/">The Apache Software Foundation</a></li>
+                <li class="list-inline-item"><a href="https://www.apache.org/licenses/">License</a></li>
+                <li class="list-inline-item"><a href="https://www.apache.org/security/">Security</a></li>
+                <li class="list-inline-item"><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li>
+                <li class="list-inline-item"><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li>
+                <li class="list-inline-item"><a href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy Policy</a></li>
+              </ul>
+            </nav>
             <p class="small">
             Copyright &copy; 2026 The Apache Software Foundation. 
             </p>
-            <p class="small">
+            <p class="small mb-0">
             Apache Kudu, Kudu, Apache, the Apache feather logo, and the Apache Kudu
             project logo are either registered trademarks or trademarks of The
             Apache Software Foundation in the United States and other countries.
             </p>
           </div>
-          <div class="col-md-3">
-            <a class="pull-right" href="https://www.apache.org/events/current-event.html">
-                <img src="https://www.apache.org/events/current-event-234x60.png"/>
+          <div class="col-lg-3 text-lg-end">
+            <a href="https://www.apache.org/events/current-event.html">
+              <img src="https://www.apache.org/events/current-event-234x60.png"
+                   width="234" height="60" alt="Current Apache Software Foundation event" />
             </a>
           </div>
         </div>
-      </footer>
-    </div>
-    <script src="/js/jquery.min.js"></script>
-    <script>
-      // Try to detect touch-screen devices. Note: Many laptops have touch screens.
-      $(document).ready(function() {
-        if ("ontouchstart" in document.documentElement) {
-          $(document.documentElement).addClass("touch");
-        } else {
-          $(document.documentElement).addClass("no-touch");
-        }
-      });
-    </script>
-    <script src="/js/bootstrap.min.js"></script>
-    <script src="/js/anchor.js"></script>
+      </div>
+    </footer>
+    <script src="/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/anchor.min.js"></script>
     <script>
       anchors.options = {
         placement: 'right',

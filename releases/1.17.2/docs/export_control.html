@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    
+    <meta name="description" content="Apache Kudu is an open source distributed data storage engine that makes fast analytics on fast and changing data easy." />
+    <title>Apache Kudu - Export Control Notice</title>
+    <meta property="og:site_name" content="Apache Kudu" />
+    <meta property="og:title" content="Export Control Notice" />
+    <meta property="og:description" content="Apache Kudu is an open source distributed data storage engine that makes fast analytics on fast and changing data easy." />
+    <meta property="og:image" content="https://kudu.apache.org/img/apachekudu_logo_0716_690px.png" />
+    <meta property="og:url" content="https://kudu.apache.org/releases/1.17.2/docs/export_control.html" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#1f99d5" />
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/asciidoc.css" />
+    <link rel="stylesheet" href="/css/icons.css" />
+    <!-- The site styles come last so they can override the ones above. -->
+    <link rel="stylesheet" href="/css/kudu.css" />
+    <link rel="icon" href="/img/logo-favicon.ico" />
+
+    <link rel="alternate" type="application/atom+xml"
+      title="Apache Kudu blog" href="/feed.xml" />
+  </head>
+  <body>
+    <a class="visually-hidden-focusable kudu-skip-link" href="#main-content">Skip to main content</a>
+    <header class="kudu-header sticky-top">
+      <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+        <div class="container">
+          
+          <a class="navbar-brand" href="/"><img
+            src="/img/apachekudu_logo_0716_80px.png"
+            srcset="/img/apachekudu_logo_0716_80px.png 1x, /img/apachekudu_logo_0716_160px.png 2x"
+            alt="Apache Kudu"/></a>
+          
+          <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div id="navbar" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a class="nav-link"
+                   href="/">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link"
+                   href="/overview.html">Overview</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active"
+                   href="/docs/">Documentation</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link"
+                   href="/blog/">Blog</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle"
+                   href="/community.html" role="button"
+                   data-bs-toggle="dropdown" aria-expanded="false">Community</a>
+                <div class="dropdown-menu dropdown-menu-end kudu-community-menu">
+                  <ul class="list-unstyled">
+                    <li><h6 class="dropdown-header">Get in touch</h6></li>
+                    <li><a class="dropdown-item icon email" href="/community.html">Mailing Lists</a></li>
+                    <li><a class="dropdown-item icon slack" href="https://join.slack.com/t/getkudu/shared_invite/zt-244b4zvki-hB1q9IbAk6CqHNMZHvUALA">Slack Channel</a></li>
+                    <li><hr class="dropdown-divider" /></li>
+                    <li><a class="dropdown-item" href="/community.html#meetups-user-groups-and-conference-presentations">Events and Meetups</a></li>
+                    <li><a class="dropdown-item" href="/committers.html">Project Committers</a></li>
+                    <li><a class="dropdown-item" href="/ecosystem.html">Ecosystem</a></li>
+                    <!--<li><a class="dropdown-item" href="/roadmap.html">Roadmap</a></li>-->
+                    <li><a class="dropdown-item" href="/community.html#contributions">How to Contribute</a></li>
+                  </ul>
+                  <ul class="list-unstyled">
+                    <li><h6 class="dropdown-header">Developer resources</h6></li>
+                    <li><a class="dropdown-item icon github" href="https://github.com/apache/kudu">GitHub</a></li>
+                    <li><a class="dropdown-item icon gerrit" href="https://gerrit.cloudera.org/#/q/status:open+project:kudu">Gerrit Code Review</a></li>
+                    <li><a class="dropdown-item icon jira" href="https://issues.apache.org/jira/browse/KUDU">JIRA Issue Tracker</a></li>
+                    <li><hr class="dropdown-divider" /></li>
+                    <li><h6 class="dropdown-header">Social media</h6></li>
+                    <li><a class="dropdown-item icon twitter" href="https://x.com/ApacheKudu">X (Twitter)</a></li>
+                    <li><a class="dropdown-item icon reddit" href="https://www.reddit.com/r/kudu/">Reddit</a></li>
+                  </ul>
+                </div>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link"
+                   href="/faq.html">FAQ</a>
+              </li>
+            </ul>
+            <div class="kudu-nav-actions">
+              <a class="kudu-github icon github" href="https://github.com/apache/kudu"
+                 title="Apache Kudu on GitHub"><span class="visually-hidden">Apache Kudu on GitHub</span></a>
+              <a class="btn btn-primary icon download"
+                 href="/downloads.html">Download</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="main-content" class="kudu-main container">
+
+<!--
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-9">
+
+<h1>Export Control Notice</h1>
+      <div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This distribution includes cryptographic software.  The country in
+which you currently reside may have restrictions on the import,
+possession, use, and/or re-export to another country, of
+encryption software.  BEFORE using any encryption software, please
+check your country&#8217;s laws, regulations and policies concerning the
+import, possession, or use, and re-export of encryption software, to
+see if this is permitted.  See <a href="http://www.wassenaar.org/" class="bare">http://www.wassenaar.org/</a> for more
+information.</p>
+</div>
+<div class="paragraph">
+<p>The U.S. Government Department of Commerce, Bureau of Industry and
+Security (BIS), has classified this software as Export Commodity
+Control Number (ECCN) 5D002.C.1, which includes information security
+software using or performing cryptographic functions with asymmetric
+algorithms.  The form and manner of this Apache Software Foundation
+distribution makes it eligible for export under the License Exception
+ENC Technology Software Unrestricted (TSU) exception (see the BIS
+Export Administration Regulations, Section 740.13) for both object
+code and source code.</p>
+</div>
+<div class="paragraph">
+<p>The following provides more details on the included cryptographic
+software:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>This software uses OpenSSL to enable TLS-encrypted connections,
+generate keys for asymmetric cryptography, and generate and
+verify signatures using those keys.</p>
+</li>
+<li>
+<p>This software uses Java SE Security libraries including the
+Java Secure Socket Extension (JSSE), Java Generic Security Service
+(JGSS), and Java Authentication and Authorization APIs (JAAS)
+to provide secure authentication and TLS-protected transport.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+    </div>
+    <div class="col-md-3">
+
+  <div id="toc" data-spy="affix" data-offset-top="70">
+  <ul>
+
+      <li>
+
+          <a href="index.html">Introducing Kudu</a> 
+      </li> 
+      <li>
+
+          <a href="release_notes.html">Kudu Release Notes</a> 
+      </li> 
+      <li>
+
+          <a href="quickstart.html">Quickstart Guide</a> 
+      </li> 
+      <li>
+
+          <a href="installation.html">Installation Guide</a> 
+      </li> 
+      <li>
+
+          <a href="configuration.html">Configuring Kudu</a> 
+      </li> 
+      <li>
+
+          <a href="hive_metastore.html">Using the Hive Metastore with Kudu</a> 
+      </li> 
+      <li>
+
+          <a href="kudu_impala_integration.html">Using Impala with Kudu</a> 
+      </li> 
+      <li>
+
+          <a href="administration.html">Administering Kudu</a> 
+      </li> 
+      <li>
+
+          <a href="troubleshooting.html">Troubleshooting Kudu</a> 
+      </li> 
+      <li>
+
+          <a href="developing.html">Developing Applications with Kudu</a> 
+      </li> 
+      <li>
+
+          <a href="schema_design.html">Kudu Schema Design</a> 
+      </li> 
+      <li>
+
+          <a href="scaling_guide.html">Kudu Scaling Guide</a> 
+      </li> 
+      <li>
+
+          <a href="security.html">Kudu Security</a> 
+      </li> 
+      <li>
+
+          <a href="transaction_semantics.html">Kudu Transaction Semantics</a> 
+      </li> 
+      <li>
+
+          <a href="background_tasks.html">Background Maintenance Tasks</a> 
+      </li> 
+      <li>
+
+          <a href="configuration_reference.html">Kudu Configuration Reference</a> 
+      </li> 
+      <li>
+
+          <a href="command_line_tools_reference.html">Kudu Command Line Tools Reference</a> 
+      </li> 
+      <li>
+
+          <a href="metrics_reference.html">Kudu Metrics Reference</a> 
+      </li> 
+      <li>
+
+          <a href="known_issues.html">Known Issues and Limitations</a> 
+      </li> 
+      <li>
+
+          <a href="contributing.html">Contributing to Kudu</a> 
+      </li> 
+      <li>
+<span class="active-toc">Export Control Notice</span>
+             
+      </li> 
+  </ul>
+  </div>
+    </div>
+  </div>
+</div>
+    </main>
+    <footer class="kudu-footer">
+      <div class="container">
+        <div class="row gy-4 align-items-center">
+          <div class="col-lg-9">
+            <nav aria-label="Apache Software Foundation">
+              <ul class="list-inline kudu-asf-links">
+                <li class="list-inline-item"><a href="https://www.apache.org/">The Apache Software Foundation</a></li>
+                <li class="list-inline-item"><a href="https://www.apache.org/licenses/">License</a></li>
+                <li class="list-inline-item"><a href="https://www.apache.org/security/">Security</a></li>
+                <li class="list-inline-item"><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li>
+                <li class="list-inline-item"><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li>
+                <li class="list-inline-item"><a href="https://privacy.apache.org/policies/privacy-policy-public.html">Privacy Policy</a></li>
+              </ul>
+            </nav>
+            <p class="small">
+            Copyright &copy; 2026 The Apache Software Foundation.  Last updated 2026-12-01 14:40:13 UTC 
+            </p>
+            <p class="small mb-0">
+            Apache Kudu, Kudu, Apache, the Apache feather logo, and the Apache Kudu
+            project logo are either registered trademarks or trademarks of The
+            Apache Software Foundation in the United States and other countries.
+            </p>
+          </div>
+          <div class="col-lg-3 text-lg-end">
+            <a href="https://www.apache.org/events/current-event.html">
+              <img src="https://www.apache.org/events/current-event-234x60.png"
+                   width="234" height="60" alt="Current Apache Software Foundation event" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/anchor.min.js"></script>
+    <script>
+      anchors.options = {
+        placement: 'right',
+        visible: 'touch',
+      };
+      anchors.add();
+    </script>
+  </body>
+</html>
+

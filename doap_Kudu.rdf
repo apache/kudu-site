@@ -31,7 +31,7 @@
     <description>Apache Kudu is a columnar storage manager developed for the Apache Hadoop platform.</description>
     <bug-database rdf:resource="https://issues.apache.org/jira/projects/KUDU/issues" />
     <mailing-list rdf:resource="https://kudu.apache.org/community.html" />
-    <download-page rdf:resource="https://kudu.apache.org/releases/" />
+    <download-page rdf:resource="https://kudu.apache.org/downloads.html" />
     <programming-language>C++</programming-language>
     <category rdf:resource="http://projects.apache.org/category/big-data" />
     <repository>
